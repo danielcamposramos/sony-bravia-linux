@@ -9,7 +9,10 @@
 # Outside a run, play.env (same format) holds Daniel's play launch, when set:
 # Steam's Play button then starts the game the way that file says.
 ENVFILE=${HL2_BENCH_ENVFILE:-/K3D/temp/hl2-bench/current.env}
-[ -f "$ENVFILE" ] || ENVFILE=${HL2_BENCH_PLAY_ENVFILE:-/K3D/temp/hl2-bench/play.env}
+# play.env lives in the person's state folder: a folder named temp is not a
+# lasting place (the old /K3D/temp/hl2-bench was archived and Play fell back
+# to the plain game without a word, 2026-11-16 to 2026-11-30).
+[ -f "$ENVFILE" ] || ENVFILE=${HL2_BENCH_PLAY_ENVFILE:-${XDG_STATE_HOME:-$HOME/.local/state}/hl2-bench/play.env}
 STEP_ARGS=""
 if [ -f "$ENVFILE" ]; then
 	set -a
